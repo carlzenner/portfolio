@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carl Zenner – E-Portfolio</title>
+<meta name="claude:search" content="A professional e-portfolio website for a business student with four tabs: About Me, Coursework, Experience and Passions. It shows a professional summary, a Payne School event recap, a visual resume timeline with skills, and a career mind map. Clean deep-teal and white design with a coral accent and a route line linking two coasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, professional – a business student going into consulting
+   IDEA: a travel itinerary between two coasts (Kiel → San Diego), the way hospitality thinks
+   PICTURE: route arc across an abstract ocean, with the photo as the destination
+   COLOUR/TYPE: deep teal ground, white, coral accent; Sora headings, Inter body
+   LAYOUT: sticky tab bar, four views by #hash, cards that stack below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d24);--ink:light-dark(#10232b,#e8f1f3);--mute:light-dark(#4f636b,#9fb4ba);--deep:#0b3d4f;--deep2:#0f4f66;--coral:#ff6b5a;--sea:#7fd1d9;--card:light-dark(#f2f7f8,#132a33);--line:light-dark(#d5e3e6,#24414c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{max-width:68ch;margin:0 0 1em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.todo{border:2px dashed var(--coral);border-radius:14px;padding:14px 16px;color:var(--mute);font-size:14px}
+.todo b{color:var(--coral)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px max(5vw,16px)}
+nav .name{font-family:Sora;font-weight:700;font-size:18px;text-decoration:none}
+nav .tabs{display:flex;flex-wrap:wrap;gap:4px}
+nav .tabs a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav .tabs a[aria-current=page]{background:#fff;color:var(--deep)}
+nav .tabs a:focus-visible{outline:3px solid var(--coral)}
+section[data-view]{display:none}section[data-view].on{display:block}
+</style>
+<nav><div class="wrap">
+  <a class="name" href="#home">Carl Zenner</a>
+  <div class="tabs">
+    <a href="#home">About Me</a><a href="#coursework">Coursework</a><a href="#experience">Experience</a><a href="#passions">Passions</a>
+  </div>
+</div></nav>
+
+<!-- ============ TAB 1: HOME / ABOUT ME ============ -->
+<section data-view="home" class="on">
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero .kicker{color:var(--sea);font-weight:600;margin-bottom:10px}
+.hero p{color:#d8ecef;font-size:17px}
+.hero .fig{position:relative;aspect-ratio:1/1;max-height:460px}
+.hero svg{width:100%;height:100%}
+.photo{position:absolute;right:6%;bottom:8%;width:46%;aspect-ratio:1;border-radius:50%;border:6px solid #fff;background:var(--deep2);display:grid;place-items:center;text-align:center;font-size:13px;color:#d8ecef;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.photo span{font-family:Sora;font-size:44px;font-weight:700;color:#fff;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.cta .btn{color:#fff}
+.inside{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.inside a{background:var(--card);border-radius:16px;padding:20px;text-decoration:none;border:1px solid var(--line);transition:transform .2s}
+.inside a:hover{transform:translateY(-3px)}
+.inside b{font-family:Sora;font-size:18px;display:block;margin-bottom:6px}
+.inside small{color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .fig{max-height:340px}}
+</style>
+<div class="hero band"><div class="wrap">
+  <div>
+    <div class="kicker">Business Administration · Future Strategy Consultant</div>
+    <h1>Hi, I'm Carl Zenner.</h1>
+    <p>I study Business Administration at Kiel University in Germany and am spending a semester abroad at San Diego State University, where I've been learning about the hospitality, recreation and tourism industry through the L. Robert Payne School.</p>
+    <p>Internships in family-run manufacturing, sports retail and trade showed me how companies really work – from ERP systems connecting production and accounting to the Excel models and presentations behind daily decisions. My goal is a career in management consulting, helping organizations solve problems with clear analysis and good communication.</p>
+    <div class="cta"><a class="btn solid" href="#experience">See my experience</a><a class="btn" href="#passions">What drives me</a></div>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs><radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#14627c"/><stop offset="1" stop-color="#0b3d4f"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="190" fill="url(#g)"/>
+      <g stroke="#7fd1d9" stroke-opacity=".18" fill="none">
+        <path d="M30 140 Q200 110 370 140"/><path d="M14 200 Q200 175 386 200"/><path d="M30 260 Q200 240 370 260"/>
+        <path d="M200 10 Q160 200 200 390"/><path d="M110 30 Q90 200 110 370"/><path d="M290 30 Q310 200 290 370"/>
+      </g>
+      <path d="M300 95 Q180 40 110 210" fill="none" stroke="#ff6b5a" stroke-width="3" stroke-dasharray="7 7"/>
+      <circle cx="300" cy="95" r="8" fill="#fff"/><circle cx="300" cy="95" r="14" fill="none" stroke="#fff" stroke-opacity=".5"/>
+      <text x="300" y="72" fill="#fff" font-family="Inter" font-size="14" text-anchor="middle">Kiel</text>
+      <text x="62" y="236" fill="#fff" font-family="Inter" font-size="14">San Diego</text>
+    </svg>
+    <div class="photo" id="photo"><div><span>CZ</span>Professional photo<br>goes here</div></div>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <h2>What you'll find here</h2>
+  <p>This site collects my learning and experience from my time at SDSU and before. Use the tabs above to explore:</p>
+  <div class="inside">
+    <a href="#coursework"><b>Coursework</b><small>A Payne School event I attended and what it taught me about the industry.</small></a>
+    <a href="#experience"><b>Experience</b><small>My resume as a visual timeline, my skills, and links to my full resume and LinkedIn.</small></a>
+    <a href="#passions"><b>Passions</b><small>My career mind map: the interests that point me toward consulting.</small></a>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TAB 2: COURSEWORK ============ -->
+<section data-view="coursework">
+<style>
+.head{background:var(--deep);color:#fff}.head p{color:#d8ecef}
+.event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.poster{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--deep2),var(--deep));color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.poster .tag{background:var(--coral);align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.poster h3{font-size:clamp(24px,3vw,32px)}
+.learn{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.learn li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 52px;position:relative}
+.learn li::before{content:counter(l);counter-increment:l;position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.learn{counter-reset:l}
+@media(max-width:760px){.event{grid-template-columns:1fr}.poster{aspect-ratio:auto;min-height:260px}}
+</style>
+<div class="head band"><div class="wrap">
+  <h2>Coursework: Payne Engagement</h2>
+  <p>In HTM 201 at San Diego State, I attended events hosted by the L. Robert Payne School of Hospitality & Tourism Management. These events put me in the same room as industry professionals and students, and they showed me how much of business is built on relationships and service.</p>
+</div></div>
+<div class="band"><div class="wrap event">
+  <div class="poster">
+    <span class="tag">Payne School Event</span>
+    <div><h3 id="evName">Event name</h3><div id="evMeta">Date · Location</div></div>
+  </div>
+  <div>
+    <h3>What I learned</h3>
+    <ol class="learn">
+      <li>First takeaway from the event.</li>
+      <li>Second takeaway from the event.</li>
+      <li>Third takeaway from the event.</li>
+    </ol>
+    <p style="margin-top:18px"><b>Why it matters:</b> Consulting is a people business. Seeing how hospitality professionals network, listen and present themselves gave me ideas I can use in client work.</p>
+    <div class="todo"><b>To fill in:</b> the event's name, date, a photo or flyer, and your 3 real takeaways. Send them to Claude and they'll be added here.</div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TAB 3: EXPERIENCE ============ -->
+<section data-view="experience">
+<style>
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.links .btn{color:#fff}
+.tl{position:relative;display:grid;gap:18px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.job::before{content:"";position:absolute;left:-30px;top:22px;width:17px;height:17px;border-radius:50%;background:var(--coral);border:4px solid var(--bg)}
+.job .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.job h3{margin:0;font-size:18px}
+.job .when{color:var(--mute);font-size:14px;white-space:nowrap}
+.job .org{color:var(--coral);font-weight:600;font-size:15px;margin:2px 0 6px}
+.job p{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-top:8px}
+.meter{display:grid;gap:12px}
+.meter div{display:grid;grid-template-columns:8em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.meter i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i::after{content:"";display:block;height:100%;width:var(--w);background:var(--coral)}
+.meter em{font-style:normal;color:var(--mute);text-align:right;white-space:nowrap}
+</style>
+<div class="head band"><div class="wrap">
+  <h2>Experience</h2>
+  <p>My path so far, from a classical high school in Lübeck to business studies in Kiel and San Diego, with hands-on internships along the way.</p>
+  <div class="links">
+    <a class="btn solid" id="cvLink" href="#experience">Download full resume (PDF)</a>
+    <a class="btn" id="liLink" href="#experience">Connect on LinkedIn</a>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <h3 style="font-size:24px">Education</h3>
+  <div class="tl">
+    <div class="job"><div class="t"><h3>Exchange Semester, Business</h3><span class="when">2026</span></div><div class="org">San Diego State University, USA</div><p>Coursework at the L. Robert Payne School of Hospitality & Tourism Management, including HTM 201.</p></div>
+    <div class="job"><div class="t"><h3>B.Sc. Business Administration</h3><span class="when">2024 – present</span></div><div class="org">Kiel University (Christian-Albrechts-Universität zu Kiel), Germany</div><p>Studies in business administration with a focus on strategy and analysis.</p></div>
+    <div class="job"><div class="t"><h3>Abitur (university entrance qualification)</h3><span class="when">2015 – 2023</span></div><div class="org">Katharineum zu Lübeck, Germany</div><p>Classical-languages high school. Elected class representative several times; served as the class media expert.</p></div>
+  </div>
+  <h3 style="font-size:24px;margin-top:40px">Work & Internships</h3>
+  <div class="tl">
+    <div class="job"><div class="t"><h3>Business Orientation Internship · 4 weeks</h3></div><div class="org">Gebr. F. u. W. Zenner GmbH & Co. KG, Saarburg</div><p>Worked in the ERP system at the link between production and accounting.</p></div>
+    <div class="job"><div class="t"><h3>Business Orientation Internship · 3 weeks</h3></div><div class="org">Total Fansports GmbH, Saarburg</div><p>Supported the team with Excel analyses and PowerPoint presentations.</p></div>
+    <div class="job"><div class="t"><h3>Business Internship · 2 weeks</h3></div><div class="org">H.F. von Melle, Lübeck</div><p>Gained insight into core business processes.</p></div>
+    <div class="job"><div class="t"><h3>Part-Time Job</h3></div><div class="org">Burgerme, Lübeck</div><p>Customer-facing work in a fast-paced food delivery business.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Languages</h3><div class="meter">
+      <div>German<i style="--w:100%"></i><em>Native</em></div>
+      <div>English<i style="--w:85%"></i><em>C1</em></div>
+      <div>Latin<i style="--w:35%"></i><em>Basic</em></div>
+    </div></div>
+    <div><h3>Skills</h3><div class="chips"><span>Microsoft Excel</span><span>PowerPoint</span><span>Word</span><span>SQL (basic)</span><span>ERP systems</span><span>Presenting</span><span>Teamwork</span></div></div>
+  </div>
+  <div class="two" style="margin-top:40px"><div>
+    <h3>Contact me</h3>
+    <p>The best way to reach me is through LinkedIn – send me a message or a connection request and I'll get back to you.</p>
+    <a class="btn solid" id="liLink2" href="#experience">Message me on LinkedIn</a>
+  </div>
+  <div class="todo"><b>To fill in:</b> dates for each job, your LinkedIn URL, and a link to your resume PDF (with phone, email and address removed). Send them to Claude to finish this tab.</div></div>
+</div></div>
+</section>
+
+<!-- ============ TAB 4: PASSIONS ============ -->
+<section data-view="passions">
+<style>
+.mapfig{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.mapfig svg{width:100%;height:auto;display:block}
+.mapfig text{font-family:Inter;fill:var(--ink)}
+.mapfig .c text{fill:#fff}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;border-top:4px solid var(--c)}
+.sum b{font-family:Sora;display:block;margin-bottom:4px}
+.sum p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<div class="head band"><div class="wrap">
+  <h2>Passions: My Career Mind Map</h2>
+  <p>This mind map brainstorms the interests behind my career goals. Each branch connects back to one idea: I want to help organizations make better decisions.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="mapfig"><svg id="mm" viewBox="0 0 900 560" role="img" aria-label="Career mind map with five branches around Management Consulting"></svg></div>
+  <div class="sum" id="sum"></div>
+  <h3 style="margin-top:36px">Summary</h3>
+  <p>Looking at my map, the common thread is problem-solving with people. I enjoy understanding how a business works from the inside, as I did in my internships, and then explaining it clearly to others, as I did as class representative. My semester in San Diego added a new branch: hospitality taught me that great service and customer experience are strategy, too. Consulting brings all of these together.</p>
+  <div class="todo"><b>Draft:</b> this map was built from your resume. Replace the branches with the ones from your own mind map assignment, or send your map to Claude.</div>
+</div></div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#d8ecef;text-align:center;font-size:14px}
+footer p{margin:0 auto}
+</style>
+<footer class="band"><p>“Exceeding expectations is a habit.” · © 2026 Carl Zenner</p></footer>
+
+<script>
+{
+const branches=[
+ {n:"Strategy & Analysis",c:"#ff6b5a",x:450,y:80,k:["Excel models","SQL & data","Business processes"],d:"Breaking complex problems into clear numbers and next steps."},
+ {n:"Hospitality & Service",c:"#2bb5c4",x:790,y:200,k:["Guest experience","Tourism impact","Payne School"],d:"What I learned at SDSU: customer experience is a strategic advantage."},
+ {n:"International Business",c:"#8f7ae0",x:720,y:470,k:["Germany ↔ USA","English C1","Cultural skills"],d:"Studying on two continents taught me to adapt and work across cultures."},
+ {n:"Leadership & Communication",c:"#e8a33a",x:180,y:470,k:["Class representative","Presentations","Teamwork"],d:"Speaking up for others and presenting ideas with confidence."},
+ {n:"Family Business & Industry",c:"#3fb37f",x:110,y:200,k:["Manufacturing","ERP systems","Sports retail"],d:"Internships showed me how real companies run day to day."}];
+const cx=450,cy=290,s=document.getElementById('mm');
+let h='';
+branches.forEach(b=>{
+  h+=`<path d="M${cx} ${cy} Q${(cx+b.x)/2} ${(cy+b.y)/2+(b.y<cy?40:-40)} ${b.x} ${b.y}" stroke="${b.c}" stroke-width="4" fill="none"/>`;
+  b.k.forEach((t,i)=>{const a=(i-1)*0.55+Math.atan2(b.y-cy,b.x-cx),r=95;const x=Math.max(70,Math.min(830,b.x+Math.cos(a)*r)),y=Math.max(20,Math.min(545,b.y+Math.sin(a)*r*0.6));
+    h+=`<line x1="${b.x}" y1="${b.y}" x2="${x}" y2="${y}" stroke="${b.c}" stroke-opacity=".5" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" text-anchor="middle" paint-order="stroke" stroke="var(--card)" stroke-width="5">${t}</text>`;});
+});
+branches.forEach(b=>{const w=b.n.length*8.2+28;h+=`<g class="c"><rect x="${b.x-w/2}" y="${b.y-19}" width="${w}" height="38" rx="19" fill="${b.c}"/><text x="${b.x}" y="${b.y+5}" font-size="15" font-weight="600" text-anchor="middle">${b.n}</text></g>`;});
+h+=`<g class="c"><circle cx="${cx}" cy="${cy}" r="78" fill="#0b3d4f"/><text x="${cx}" y="${cy-4}" font-size="19" font-weight="700" text-anchor="middle" font-family="Sora">Management</text><text x="${cx}" y="${cy+20}" font-size="19" font-weight="700" text-anchor="middle" font-family="Sora">Consulting</text></g>`;
+s.innerHTML=h;
+document.getElementById('sum').innerHTML=branches.map(b=>`<div style="--c:${b.c}"><b>${b.n}</b><p>${b.d}</p></div>`).join('');
+
+const views=['home','coursework','experience','passions'];
+function show(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  document.querySelectorAll('section[data-view]').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
+  document.querySelectorAll('nav .tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  window.scrollTo(0,0);}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
